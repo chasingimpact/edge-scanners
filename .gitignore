@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Logs / artifacts
+tools/logs/
+*.log
+
+# Local-only plugins (NOT in the public repo)
+plugins/
+private/
+
+
+edge_scanners.egg-info/

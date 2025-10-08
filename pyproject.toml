@@ -1,0 +1,31 @@
+[project]
+name = "edge-scanners"
+version = "0.1.0"
+description = "Edge/Ingress scanners (public: CONNECT tunnel scanner; private plugins optional)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "pope" }]
+
+[project.scripts]
+edgescan = "edgescan.cli:main"
+
+[tool.setuptools]
+# Restrict package discovery to edgescan only
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["edgescan*"]
+exclude = ["cli*", "clients*", "plugins*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.black]
+line-length = 100
+
+[project.optional-dependencies]
+h2 = ["h2>=4.1.0"]
+dev = ["pytest", "ruff", "mypy", "build", "pre-commit"]
+
